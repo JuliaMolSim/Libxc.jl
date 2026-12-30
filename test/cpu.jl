@@ -158,12 +158,12 @@ end
 
     tpss_x = Functional(:mgga_x_tpss, n_spin=1)
     evaluate!(tpss_x; rho, sigma, tau, zk=result)
-    @test result ≈ [-0.4254894, -0.4685985, -0.5341998, -0.6017734, -0.6646443] atol=1e-6
+    @test result ≈ [-0.4254894, -0.4685985, -0.5341998, -0.6017734, -0.6647494875152488] atol=1e-6
 
     # Give some excess arguments (lapl)
     tpss_x = Functional(:mgga_x_tpss, n_spin=1)
     evaluate!(tpss_x; rho, sigma, tau, lapl, zk=result)
-    @test result ≈ [-0.4254894, -0.4685985, -0.5341998, -0.6017734, -0.6646443] atol=1e-6
+    @test result ≈ [-0.4254894, -0.4685985, -0.5341998, -0.6017734, -0.6647494875152488] atol=1e-6
 end
 
 @testset "mGGA evaluate! with Laplacian" begin
@@ -182,7 +182,7 @@ end
     @test !(0 in supported_derivatives(tb09_x))
 
     evaluate!(tb09_x; rho, sigma, lapl, tau, vrho, vsigma, vtau, vlapl)
-    @test vrho ≈ [ 0.07015148, -0.4085103, -0.73564854, -0.97043302, -1.15268102] atol=1e-6
+    @test vrho ≈ [ 0.07015148, -0.4085103, -0.73564854, -0.97043302, -1.1234755455873142] atol=1e-6
     @test iszero(vsigma)
     @test iszero(vtau)
     @test iszero(vlapl)
@@ -196,7 +196,8 @@ end
 
     scan_x = Functional(:mgga_x_r2scan, n_spin=1)
     evaluate!(scan_x; rho, sigma, tau, lapl=nothing, zk=result)
-    @test result ≈ [-0.31566211, -0.44062981, -0.55769065, -0.63428432, -0.68815217] atol=1e-6
+    # Libxc 7.2.2 revised the r2SCAN evaluation at the final τ < τ_W point.
+    @test result ≈ [-0.31566211, -0.44062981, -0.55769065, -0.63428432, -0.6880895623227241] atol=1e-6
 end
 
 @testset "evaluate! with invalid arguments" begin

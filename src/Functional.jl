@@ -109,7 +109,10 @@ needs_tau(func::Functional) = :needs_tau in func.flags
 #     - density_threshold  Density threshold below which functional will not be evaluated
 #     - zeta_threshold     Spin polarization threshold below which spin components
 #                          will not be evaluated
-#     - sigma_threshold    Enforced lower bound for σ = √γ, smaller values get overwritten
+#     - sigma_threshold    Enforced lower bound for σ = √γ = |∇ρ|, smaller values get overwritten
+#                          Unlike `sigma` in `evaluate`, which contains γ = |∇ρ|²,
+#                          this bounds the gradient magnitude. At the threshold,
+#                          the n_spin=1 input is therefore sigma = sigma_threshold^2.
 #     - tau_threshold      Enforced lower bound for τ, smaller values get overwritten
 #     - exx_coefficient    Exact exchange for global hybrid functionals
 #     - cam_omega          Range separation constant for range-separated hybrids

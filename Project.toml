@@ -1,7 +1,7 @@
 name = "Libxc"
 uuid = "66e17ffc-8502-11e9-23b5-c9248d0eb96d"
+version = "0.3.28"
 authors = ["Jason Eu <morty.yu@yahoo.com>", "Michael F. Herbst <info@michael-herbst.com>"]
-version = "0.3.27"
 
 [deps]
 GPUArraysCore = "46192b85-c4d5-4398-a991-12ede77f4527"
@@ -21,8 +21,8 @@ LibxcCudaExt = "CUDA"
 AMDGPU = "1, 2"
 CUDA = "5, 6"
 GPUArraysCore = "0.1, 0.2"
-Libxc_GPU_jll = "7"
-Libxc_jll = "7"
+Libxc_GPU_jll = "7.2.2"
+Libxc_jll = "7.2.2"
 Preferences = "1"
 julia = "1.10"
 
