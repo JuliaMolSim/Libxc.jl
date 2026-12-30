@@ -95,7 +95,7 @@ end
             # This causes the supplied Libxc derivative to be inconsistent with
             # the finite-difference result under clipping.
             # See the discussion in https://github.com/JuliaMolSim/DFTK.jl/pull/1422.
-            raw_fd = map(eachindex(.rho)) do component
+            raw_fd = map(eachindex(point.rho)) do component
                 _fd_derivative(point, :rho, component) do p
                     sum(p.rho) * only(evaluate(func; derivatives=0:0, p...).zk)
                 end
